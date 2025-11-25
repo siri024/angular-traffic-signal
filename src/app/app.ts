@@ -1,12 +1,30 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { TrafficSignal } from './traffic-signal/traffic-signal';
+import { TrafficController } from './traffic-controller/traffic-controller';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [TrafficSignal, TrafficController],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('traffic-signal-app');
+  activeColor: string = 'red';
+
+  updateColor(newColor: string) {
+    this.activeColor = newColor;
+  }
+
+  countdown = 10;
+
+  updateCountdown(value: number) {
+    this.countdown = value;
+  }
+
+  isAuto = false;
+
+  updateMode(value: boolean) {
+    this.isAuto = value;
+  }
 }

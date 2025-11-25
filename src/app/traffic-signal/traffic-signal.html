@@ -1,0 +1,19 @@
+<div class="traffic-container">
+  <div class="signal-box">
+    <div class="light red" [class.on]="currentColor === 'red'">
+      <span *ngIf="isAuto && currentColor === 'red'" class="countdown">
+        {{ countdown }}
+      </span>
+    </div>
+
+    <div class="light yellow" [class.on]="currentColor === 'yellow'"></div>
+
+    <div class="light green" [class.on]="currentColor === 'green'">
+      <span *ngIf="isAuto && currentColor === 'green'" class="countdown">
+        {{ countdown }}
+      </span>
+    </div>
+  </div>
+
+  <div class="signal-pole"></div>
+</div>

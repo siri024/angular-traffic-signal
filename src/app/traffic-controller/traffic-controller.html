@@ -1,0 +1,29 @@
+<div
+  class="controller-card shadow-lg border-0 rounded-4 p-4"
+  [ngClass]="{ 'controller-auto': isAuto, 'controller-manual': !isAuto }"
+  style="width: 300px"
+>
+  <div class="text-center mb-4">
+    <span
+      class="badge fs-6 px-3 py-2 mode-badge"
+      [ngClass]="{
+        'bg-success': isAuto,
+        'bg-secondary': !isAuto
+      }"
+    >
+      {{ isAuto ? 'AUTO MODE' : 'MANUAL MODE' }}
+    </span>
+  </div>
+
+  <button class="btn btn-outline-info w-100 mb-3 py-2 small" (click)="toggleMode()">
+    {{ isAuto ? 'Switch to Manual Mode' : 'Switch to Auto Mode' }}
+  </button>
+
+  <button
+    class="btn btn-outline-secondary w-100 py-2 small"
+    (click)="nextLight()"
+    [disabled]="isAuto"
+  >
+    Next Light
+  </button>
+</div>
